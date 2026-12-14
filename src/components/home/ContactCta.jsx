@@ -1,3 +1,4 @@
+import { ArrowUpRight } from "lucide-react";
 import { profiles } from "../../data/profiles";
 
 const ContactCta = ({ onOpenContact = () => {} }) => {
@@ -20,7 +21,7 @@ const ContactCta = ({ onOpenContact = () => {} }) => {
               <button
                 type="button"
                 onClick={onOpenContact}
-                className="inline-flex items-center min-h-[52px] px-7 rounded-lg bg-brand-gold text-brand-bg text-[17px] font-semibold hover:bg-brand-gold/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg"
+                className="inline-flex items-center min-h-[52px] px-7 rounded-lg bg-brand-gold text-brand-bg text-[17px] font-semibold hover:bg-brand-gold/90 active:translate-y-px transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg"
               >
                 Get in touch
               </button>
@@ -46,7 +47,7 @@ const ContactCta = ({ onOpenContact = () => {} }) => {
                       className="flex flex-col gap-1.5 px-6 py-5 hover:bg-brand-surface transition-colors"
                     >
                       <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-brand-gold">
-                        {p.label} ↗
+                        {p.label} <ArrowUpRight aria-hidden="true" className="inline h-3.5 w-3.5 align-[-2px]" />
                       </span>
                       <span className="text-[15px] text-brand-text/80">{p.handle}</span>
                     </a>

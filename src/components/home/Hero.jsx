@@ -1,10 +1,10 @@
 import BrandLockup from "../BrandLockup";
 import LightSwitch from "../LightSwitch";
+import { ArrowRight } from "lucide-react";
 
 const CV_HREF = "/Jaylord Vhan Fabor - Resume.pdf";
 
 const navLinks = [
-  { href: "#case", label: "Case study" },
   { href: "#work", label: "Work" },
   { href: "#experience", label: "Experience" },
   { href: "#contact", label: "Contact" },
@@ -36,7 +36,7 @@ const ProfileResponse = () => (
       </span>
       <span className="text-[#4ADE80]">200 OK</span>
     </div>
-    <pre className="m-0 p-5 font-mono text-[12px] sm:text-[13px] leading-7 text-[#CBD5E1] whitespace-pre overflow-x-auto">
+    <pre className="m-0 p-5 font-mono text-[12px] sm:text-[13px] leading-7 text-[#CBD5E1] whitespace-pre-wrap break-words sm:whitespace-pre overflow-x-auto">
       {"{\n  "}<Key>name</Key>: <Str>Jaylord Vhan Fabor</Str>,
       {"\n  "}<Key>role</Key>: <Str>Software Engineer</Str>,
       {"\n  "}<Key>focus</Key>: <List items={["AI agents", "Automation", "Backends"]} />,
@@ -53,14 +53,15 @@ const ProfileResponse = () => (
 const Hero = ({ onOpenContact = () => {} }) => (
   <section id="top" className="bg-brand-bg">
     <header className="border-b border-brand-border">
-      <div className="page-shell py-4 flex items-center justify-between gap-4">
+      {/* Phones: the nav drops to its own row under the logo and switch. */}
+      <div className="page-shell py-4 flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
         <BrandLockup />
-        <div className="flex items-center gap-8">
-          <nav aria-label="Primary" className="hidden md:block">
+        <div className="contents md:flex md:items-center md:gap-8">
+          <nav aria-label="Primary" className="order-last basis-full md:order-none md:basis-auto">
             <ul className="flex flex-wrap gap-7 text-[15px]">
               {navLinks.map((link) => (
                 <li key={link.href}>
-                  <a href={link.href} className="text-brand-muted hover:text-brand-text transition-colors">
+                  <a href={link.href} className="inline-flex items-center min-h-11 px-2 -mx-2 text-brand-muted hover:text-brand-text transition-colors">
                     {link.label}
                   </a>
                 </li>
@@ -73,7 +74,7 @@ const Hero = ({ onOpenContact = () => {} }) => (
     </header>
 
     <div className="page-shell">
-      <div className="mx-auto max-w-6xl py-16 md:py-24 grid gap-12 lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1fr)] items-center">
+      <div className="mx-auto max-w-6xl py-16 md:py-24 grid gap-12 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)] items-center">
         <div className="min-w-0">
           <div className="mb-8 flex items-center gap-4">
             <img
@@ -85,25 +86,25 @@ const Hero = ({ onOpenContact = () => {} }) => (
             />
             <div className="min-w-0">
               <p className="text-lg font-semibold text-brand-text">Jaylord Vhan Fabor</p>
-              <p className="mt-0.5 font-mono text-[13px] tracking-[0.04em] text-brand-muted">
-                <span className="text-brand-gold">$</span> software engineer · AI engineering &amp; automation
+              <p className="mt-0.5 text-sm text-brand-muted">
+                Software engineer · AI engineering &amp; automation
               </p>
             </div>
           </div>
           <h1 className="text-[clamp(2.4rem,5.2vw,4.25rem)] font-extrabold leading-[1.06] tracking-[-0.03em] text-brand-text max-w-[17ch]">
             I build AI agents and automation on <span className="text-brand-gold">reliable</span> backends.
           </h1>
-          <p className="mt-4 font-mono text-[13px] text-brand-muted">Iloilo City, PH · open to remote roles; willing to relocate</p>
+          <p className="mt-4 text-sm text-brand-muted">Iloilo City, PH · open to remote roles; willing to relocate</p>
           <p className="mt-6 text-lg leading-relaxed text-brand-text/80 max-w-[58ch]">
-            LLM-powered tools and workflow automation with the Claude Agent SDK, MCP, Vertex AI and n8n,
-            on Laravel, Python, TypeScript and PostgreSQL. I ship AI services to production and wire AI into
-            CRM, booking and internal workflows.
+            I ship AI services to production and wire AI into CRM, booking and internal workflows.
+            Built with the Claude Agent SDK, MCP, Vertex AI and n8n, on Laravel, Python, TypeScript and
+            PostgreSQL.
           </p>
           <div className="mt-9 flex flex-wrap gap-3">
             <button
               type="button"
               onClick={onOpenContact}
-              className="inline-flex items-center min-h-12 px-6 rounded-lg bg-brand-gold text-brand-bg font-semibold hover:bg-brand-gold/90 transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg"
+              className="inline-flex items-center min-h-12 px-6 rounded-lg bg-brand-gold text-brand-bg font-semibold hover:bg-brand-gold/90 active:translate-y-px transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-brand-gold focus-visible:ring-offset-2 focus-visible:ring-offset-brand-bg"
             >
               Get in touch
             </button>
@@ -120,7 +121,7 @@ const Hero = ({ onOpenContact = () => {} }) => (
               rel="me noopener noreferrer"
               className="inline-flex items-center min-h-12 px-4 rounded-lg text-brand-muted font-medium hover:text-brand-text transition-colors"
             >
-              GitHub →
+              GitHub <ArrowRight aria-hidden="true" className="ml-1.5 h-4 w-4" />
             </a>
           </div>
         </div>

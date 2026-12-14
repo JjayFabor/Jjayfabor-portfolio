@@ -1,4 +1,5 @@
 import { Link } from "react-router-dom";
+import { ArrowRight, ArrowUpRight } from "lucide-react";
 
 // `slug` links to the project's detail page; entries without one are client or
 // internal work that has no public page yet.
@@ -49,12 +50,21 @@ const cardClass =
 
 const CardBody = ({ item }) => (
   <>
-    <span className="font-mono text-[11px] uppercase tracking-[0.1em] text-brand-gold">{item.ctx}</span>
-    <strong className="text-[21px] font-bold tracking-tight">{item.title}</strong>
+    <div>
+      <h3 className="text-[21px] font-bold tracking-tight group-hover:text-brand-gold transition-colors">
+        {item.title}
+      </h3>
+      <p className="mt-1 text-sm text-brand-muted">{item.ctx}</p>
+    </div>
     <p className="text-[15px] leading-relaxed text-brand-muted">{item.body}</p>
-    <span className="mt-auto pt-3 border-t border-brand-border font-mono text-xs text-brand-muted">
-      {item.stack}
-    </span>
+    <div className="mt-auto pt-3 border-t border-brand-border flex flex-wrap items-center justify-between gap-x-4 gap-y-1">
+      <span className="font-mono text-xs text-brand-muted">{item.stack}</span>
+      {item.slug && (
+        <span className="inline-flex items-center gap-1 text-sm font-medium text-brand-gold">
+          View project <ArrowUpRight aria-hidden="true" className="h-4 w-4" />
+        </span>
+      )}
+    </div>
   </>
 );
 
@@ -66,8 +76,8 @@ const SelectedWork = () => (
           <h2 className="text-[clamp(1.7rem,3vw,2.25rem)] font-bold tracking-[-0.02em] text-brand-text">
             AI, automation &amp; systems I&apos;ve shipped
           </h2>
-          <Link to="/projects" className="font-medium text-brand-gold hover:underline underline-offset-4">
-            All projects →
+          <Link to="/projects" className="inline-flex items-center gap-1.5 min-h-11 font-medium text-brand-gold hover:underline underline-offset-4">
+            All projects <ArrowRight aria-hidden="true" className="h-4 w-4" />
           </Link>
         </div>
         <ul className="mt-10 grid gap-5 md:grid-cols-2 lg:grid-cols-3">
@@ -76,7 +86,7 @@ const SelectedWork = () => (
               {item.slug ? (
                 <Link
                   to={`/projects/${item.slug}`}
-                  className={`${cardClass} transition-colors hover:border-brand-gold/60`}
+                  className={`${cardClass} group transition-colors hover:border-brand-gold/60`}
                 >
                   <CardBody item={item} />
                 </Link>

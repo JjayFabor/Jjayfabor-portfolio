@@ -1,6 +1,5 @@
 import { useEffect } from "react";
 import Hero from "../components/home/Hero";
-import CaseStudy from "../components/home/CaseStudy";
 import SelectedWork from "../components/home/SelectedWork";
 import HomeExperience from "../components/home/HomeExperience";
 import ContactCta from "../components/home/ContactCta";
@@ -20,7 +19,6 @@ const HomePage = () => {
     <div className="min-h-screen bg-brand-bg">
       <Hero onOpenContact={openContact} />
       <main>
-        <CaseStudy />
         <SelectedWork />
         <HomeExperience />
         <ContactCta onOpenContact={openContact} />

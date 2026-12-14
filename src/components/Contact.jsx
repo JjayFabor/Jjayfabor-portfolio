@@ -6,6 +6,7 @@ import { Label } from "@/components/ui/label";
 import { Button } from "@/components/ui/button";
 import { Form, FormField, FormItem, FormControl, FormMessage } from "@/components/ui/form";
 import { toast } from "sonner";
+import { X } from "lucide-react";
 
 // Public Turnstile sitekey — safe to ship in the client. The secret lives
 // only in the Worker (TURNSTILE_SECRET) and is used for server-side verify.
@@ -26,13 +27,40 @@ const Contact = ({ open = false, onClose = () => {} }) => {
   const [token, setToken] = useState("");
   const widgetRef = useRef(null);
   const widgetIdRef = useRef(null);
+  const dialogRef = useRef(null);
 
   useEffect(() => {
+    if (!open) return;
+    // Modal focus: move focus in on open, keep Tab inside, and hand focus
+    // back to whatever opened the dialog on close.
+    const opener = document.activeElement;
+    dialogRef.current?.focus();
     function onKey(e) {
-      if (e.key === "Escape") onClose();
+      if (e.key === "Escape") return onClose();
+      if (e.key !== "Tab" || !dialogRef.current) return;
+      const items = dialogRef.current.querySelectorAll(
+        'a[href], button:not([disabled]), input:not([type="hidden"]):not([tabindex="-1"]), textarea, iframe'
+      );
+      if (!items.length) return;
+      const first = items[0];
+      const last = items[items.length - 1];
+      const active = document.activeElement;
+      if (!dialogRef.current.contains(active) || active === dialogRef.current) {
+        e.preventDefault();
+        (e.shiftKey ? last : first).focus();
+      } else if (e.shiftKey && active === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && active === last) {
+        e.preventDefault();
+        first.focus();
+      }
     }
-    if (open) document.addEventListener("keydown", onKey);
-    return () => document.removeEventListener("keydown", onKey);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      opener?.focus?.();
+    };
   }, [open, onClose]);
 
   // Load the Turnstile script once (explicit mode — we render it ourselves).
@@ -56,6 +84,7 @@ const Contact = ({ open = false, onClose = () => {} }) => {
         widgetIdRef.current = window.turnstile.render(widgetRef.current, {
           sitekey: TURNSTILE_SITEKEY,
           action: "turnstile-spin-v2",
+          theme: document.documentElement.classList.contains("dark") ? "dark" : "light",
           callback: (t) => setToken(t),
           "expired-callback": () => setToken(""),
           "error-callback": () => setToken(""),
@@ -101,7 +130,7 @@ const Contact = ({ open = false, onClose = () => {} }) => {
       }
     } catch (error) {
       console.error("Error:", error);
-      toast.error("Oops! Something went wrong. Please try again.");
+      toast.error("Your message was not sent. Try again, or reach me on LinkedIn (in/jjayfabor).");
       // Reset the widget so the user can retry with a fresh token.
       if (window.turnstile && widgetIdRef.current != null) {
         window.turnstile.reset(widgetIdRef.current);
@@ -118,27 +147,27 @@ const Contact = ({ open = false, onClose = () => {} }) => {
     <div
       role="dialog"
       aria-modal="true"
-      aria-label="Get in touch"
+      aria-labelledby="contact-title"
       className="fixed inset-0 z-50 flex items-center justify-center sm:p-4"
     >
       {/* Backdrop */}
       <div
-        className="fixed inset-0 bg-black/50"
+        className="fixed inset-0 bg-black/70"
         onClick={onClose}
         aria-hidden="true"
       />
 
       {/* Modal */}
-      <div className="relative z-10 max-w-2xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto bg-brand-surface sm:rounded-lg border border-brand-border">
+      <div ref={dialogRef} tabIndex={-1} className="relative z-10 outline-none max-w-2xl w-full h-full sm:h-auto sm:max-h-[90vh] overflow-y-auto bg-brand-surface sm:rounded-lg border border-brand-border">
         <div className="flex items-center justify-between p-4 border-b border-brand-border">
-          <h3 className="text-lg font-semibold text-brand-text">Get in touch</h3>
+          <h2 id="contact-title" className="text-lg font-semibold text-brand-text">Get in touch</h2>
           <button
             type="button"
             aria-label="Close contact form"
             onClick={onClose}
             className="flex items-center justify-center w-11 h-11 -mr-2 rounded-md bg-transparent text-brand-muted hover:bg-brand-border/50 hover:text-brand-text"
           >
-            ✕
+            <X aria-hidden="true" className="h-5 w-5" />
           </button>
         </div>
 

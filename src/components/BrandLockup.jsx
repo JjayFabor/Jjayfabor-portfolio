@@ -16,7 +16,7 @@ const BrandLockup = ({ className = "" }) => (
           aria-hidden="true"
           className="h-px w-5 shrink-0 bg-brand-border"
         />
-        <span className="whitespace-nowrap font-mono text-[0.625rem] font-medium leading-none tracking-[0.24em] text-brand-muted">
+        <span className="whitespace-nowrap font-mono text-[0.6875rem] font-medium leading-none tracking-[0.24em] text-brand-muted">
           SOFTWARE ENGINEER
         </span>
         <span

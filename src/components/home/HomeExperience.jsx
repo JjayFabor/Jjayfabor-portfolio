@@ -2,7 +2,7 @@ const jobs = [
   {
     when: "06/2025 – present",
     role: "Freelance Software Developer",
-    org: "Philippines",
+    org: "Remote",
     what: "REST API used by an ElevenLabs AI voice agent via Twilio for authentication, OTP verification and live-call booking; a cross-platform Flutter app for AI-assisted scheduling; API architecture, data models and Stripe payments.",
   },
   {
@@ -52,7 +52,7 @@ const HomeExperience = () => (
         ))}
       </ol>
 
-      <h3 className="mt-12 mb-2 font-mono text-[11px] uppercase tracking-[0.12em] text-brand-gold">Education</h3>
+      <h3 className="mt-12 mb-2 text-lg font-semibold text-brand-text">Education</h3>
       <ul>
         {education.map((e) => (
           <li key={e.what} className="flex flex-col md:flex-row gap-1 md:gap-10 py-4 border-t border-brand-border">
@@ -66,7 +66,7 @@ const HomeExperience = () => (
 
       <div className="mt-12 rounded-xl border border-brand-border grid sm:grid-cols-2 lg:grid-cols-3 overflow-hidden">
         {stack.map((s) => (
-          <div key={s.group} className="p-6 flex flex-col gap-2.5 border-b sm:border-r border-brand-border -mb-px -mr-px">
+          <div key={s.group} className="p-6 flex flex-col gap-2.5 border-b sm:border-r border-brand-border -mb-px -mr-px lg:last:col-span-2">
             <span className="font-mono text-[11px] uppercase tracking-[0.12em] text-brand-gold">{s.group}</span>
             <span className="text-[15px] leading-7 text-brand-text/80">{s.items}</span>
           </div>
