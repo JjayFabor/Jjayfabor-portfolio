@@ -25,19 +25,14 @@ const Experience = () => {
       position: "Software Developer",
       period: "06/2025 – present",
       logo: "/logo-jf.png",
-      clients: [
-        {
-          name: "Smartgenix",
-          description: [
-            "Developing a custom REST API consumed as a webhook by an ElevenLabs AI voice agent via Twilio — handling user authentication, OTP verification, and appointment booking over live phone calls.",
-            "Building a cross-platform Flutter mobile app for iOS and Android, extending the platform's core booking features and AI-powered scheduling to mobile users.",
-            "Integrated Stripe for in-app payments and wallet functionality.",
-            "Designed the data model and API architecture supporting users, providers, availability, bookings.",
-            "Improved frontend UI/UX and optimized backend query performance ahead of launch.",
-          ],
-          skills: ["Laravel", "PHP", "Livewire", "Flutter", "Mobile Development", "API Development", "Stripe", "ElevenLabs", "Twilio", "Git"]
-        }
-      ]
+      description: [
+        "Developing a custom REST API consumed as a webhook by an ElevenLabs AI voice agent via Twilio — handling user authentication, OTP verification, and appointment booking over live phone calls.",
+        "Building a cross-platform Flutter mobile app for iOS and Android, extending the platform's core booking features and AI-powered scheduling to mobile users.",
+        "Integrated Stripe for in-app payments and wallet functionality.",
+        "Designed the data model and API architecture supporting users, providers, availability, bookings.",
+        "Improved frontend UI/UX and optimized backend query performance ahead of launch.",
+      ],
+      skills: ["Laravel", "PHP", "Livewire", "Flutter", "Mobile Development", "API Development", "Stripe", "ElevenLabs", "Twilio", "Git"]
     },
     {
       company: "Callbox Inc, Iloilo City",
