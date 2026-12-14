@@ -163,6 +163,12 @@ body {
   h2 {
     text-wrap: balance;
   }
+  /* Nav anchors glide to their section; people who ask for less motion jump. */
+  @media (prefers-reduced-motion: no-preference) {
+    html {
+      scroll-behavior: smooth;
+    }
+  }
   p {
     text-wrap: pretty;
   }
